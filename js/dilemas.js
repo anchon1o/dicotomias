@@ -1,4 +1,4 @@
-/* Dicotomías · dilemas: textos nas cinco linguas e personaxes de cada bando */
+/* Dicotomías · dilemas */
 /* ===== dilemas: un só id e un só reconto, textos en todas as linguas =====
    ago: días atrás (0 = hoxe). shares: % para A en cada tramo de 2 horas. */
 const VOL=[2,1,1,3,6,8,9,10,11,12,10,7];

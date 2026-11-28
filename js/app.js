@@ -1,4 +1,4 @@
-/* Dicotomías · interface, calendario, galería e arranque */
+/* Dicotomías · interface e arranque */
 /* ===== interface ===== */
 const $=id=>document.getElementById(id);
 const fmt=(n,dec)=>n.toLocaleString(LOCALE[st.lang],dec?{minimumFractionDigits:1,maximumFractionDigits:1}:undefined);
@@ -29,11 +29,13 @@ function renderHead(){
   document.body.classList.toggle("worse",d.type==="worse");
   $("kind").className="kind"+(d.type==="worse"?" worse":"");
   $("date").textContent=dayLabel(d);
+  if(stage==="soon"){let ds;try{ds=new Date(PRE+"T12:00:00").toLocaleDateString(LOCALE[st.lang],{day:"numeric",month:"long"});}catch(e){ds=PRE;}$("kind").textContent=T("soonTag").replace("{d}",ds);$("date").textContent="";}
   $("topic").textContent=X(d).t;
 }
 function renderPanel(){
   const d=D[cur],v=st.votes[d.id],p=$("panel");
-  if(stage==="vote")p.innerHTML=`<p class="ask">${T(d.type==="worse"?"askVoteW":"askVote")}</p><div class="pair">${pickHTML(d,"a","vote")}${pickHTML(d,"b","vote")}</div>`;
+  if(stage==="soon")p.innerHTML=`<p class="ask">${T("soonTitle")}</p><p class="cd">${T("soonIn")} <b id="cd">${cdLaunch()}</b></p><p class="hint" style="margin:0">${T("soonNote")}</p>`;
+  else if(stage==="vote")p.innerHTML=`<p class="ask">${T(d.type==="worse"?"askVoteW":"askVote")}</p><div class="pair">${pickHTML(d,"a","vote")}${pickHTML(d,"b","vote")}</div>`;
   else if(stage==="predict")p.innerHTML=`<p class="ask">${T(d.type==="worse"?"askPredictW":"askPredict")}</p><p class="hint">${T("hintPredict")}</p><div class="pair">${pickHTML(d,"a","predict")}${pickHTML(d,"b","predict")}</div>`;
   else if(stage==="wait")p.innerHTML=`<p class="ask">${T("waitTitle")}</p><div class="tags"><span class="tag ${v.v}">${T("yourVote")}: ${X(d)[v.v]}</span><span class="tag ${v.p}">${T("bet")}: ${X(d)[v.p]}</span></div><p class="count" id="liveN">${T("already").replace("{n}",fmt(liveCount(d)))}</p><p class="cd">${T("revealIn")} <b id="cd">${countdown()}</b></p>${ONLINE?"":`<button class="btn ghost" data-act="simulate">${T("simulate")}</button>`}`;
   else if(stage==="fight")p.innerHTML=`<p class="fighting">${T("fighting")}</p><button class="btn ghost" data-act="skip">${T("skip")}</button>`;
@@ -80,6 +82,7 @@ $("panel").addEventListener("click",e=>{
 function renderArchive(){
   $("archT").textContent=T("archive");$("sheetClose").textContent=T("close");
   $("proto").textContent=ONLINE?T("protoOn"):T("proto");$("reset").textContent=T("reset");$("galBtn").textContent=GAL[st.lang];
+  $("ver").textContent=`Dicotomías v${VERSION} · ${VERSION_DATE} · ${ONLINE?"en liña":"demo"}`;
   /* calendario mensual con miniaturas dos dous loitadores; o perdedor sae apagado */
   const ymd=dt=>dt.getFullYear()+"-"+dt.getMonth()+"-"+dt.getDate();
   const byDay={};D.forEach((d,i)=>{const dt=new Date();dt.setDate(dt.getDate()-d.ago);byDay[ymd(dt)]=i;});
@@ -122,8 +125,16 @@ $("galClose").onclick=()=>{$("gal").hidden=true;};
 $("gal").addEventListener("click",e=>{if(e.target.id==="gal")$("gal").hidden=true;});
 
 try{document.fonts.load('16px "Bowlby One"');}catch(e){}
-resize();boot();
+resize();boot();console.info("Dicotomías v"+VERSION+" ("+VERSION_DATE+")");
 function p0Disable(on){document.querySelectorAll("#panel .pick").forEach(x=>x.disabled=on);}
+/* antes da estrea: avance co primeiro combate e conta atrás */
+function launchDate(){return new Date(PRE+"T00:00:00");}
+function cdLaunch(){let s=Math.max(0,Math.floor((launchDate()-new Date())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return(d?d+" d ":"")+[h,m,s].map(v=>String(v).padStart(2,"0")).join(":");}
+function startSoon(){
+  cur=Math.max(0,D.findIndex(d=>d.id==="tortilla"));resetFighters(D[cur]);stage="soon";
+  $("archBtn").hidden=true;renderAll();requestAnimationFrame(frame);
+  setInterval(()=>{if(launchDate()-new Date()<=0){location.reload();return;}const e=$("cd");if(e)e.textContent=cdLaunch();},1000);
+}
 async function boot(){
   try{
     if(!window.supabase)throw"sen libraria";
@@ -132,9 +143,10 @@ async function boot(){
     if(r.error||!r.data)throw r.error||"sen datos";
     const data=r.data,hoxe=new Date(data.hoxe+"T12:00:00"),byId=Object.fromEntries(D.map(d=>[d.id,d])),list=[];
     for(const row of data.dias){const d=byId[row.dilema];if(!d)continue;d.ago=Math.round((hoxe-new Date(row.dia+"T12:00:00"))/864e5);if(row.a)SV[d.id]={a:row.a,b:row.b};list.push(d);}
-    if(!list.length)throw"calendario baleiro";
-    D.length=0;D.push(...list);LIVE=data.total||0;ONLINE=true;
+    if(!list.length){if(!data.estrea)throw"calendario baleiro";PRE=data.estrea;ONLINE=true;}
+    else{D.length=0;D.push(...list);LIVE=data.total||0;ONLINE=true;}
   }catch(e){console.info("Modo demo:",e);}
+  if(PRE){startSoon();return;}
   cur=D.findIndex(d=>d.ago===0);if(cur<0)cur=D.reduce((bi,d,i)=>d.ago<D[bi].ago?i:bi,0);
   openDay(cur);requestAnimationFrame(frame);
   const bootDay=new Date().getDate();

@@ -1,4 +1,4 @@
-/* Dicotomías · estado do xogador, votos e resultados */
+/* Dicotomías · estado do xogador */
 /* ===== estado ===== */
 const KEY="dicotomias-v1";
 let st={lang:"gl",votes:{},closed:{}};

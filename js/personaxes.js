@@ -1,4 +1,4 @@
-/* Dicotomías · debuxo dos personaxes en vectorial */
+/* Dicotomías · personaxes */
 /* ===== debuxo base ===== */
 const INK="#1b1730",R0=26,G=166,POS=[128,192,62,258];
 const TEAM={a:"#ff4f5e",b:"#3d7bff"};

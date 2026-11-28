@@ -14,13 +14,22 @@ Un dilema ao día. Vota o teu bando, aposta quen gañará e á medianoite os dou
 - `js/loita.js`: motor da loita e escena.
 - `js/app.js`: interface, calendario, galería e arranque.
 - `sql/dil-supabase.sql`: táboas e funcións para Supabase.
+- `sql/dil-estrea.sql`: só para quen xa executara a versión anterior; borra os votos de proba e move o calendario ao 1 de novembro.
 
 ## Instalación
 
-1. Supabase: no proxecto `xogos`, abre **SQL Editor → New query**, pega `sql/dil-supabase.sql` e preme **Run**. O calendario empeza o día en que o executes.
+1. Supabase: no proxecto `xogos`, abre **SQL Editor → New query**, pega `sql/dil-supabase.sql` e preme **Run**. O calendario empeza o 1 de novembro de 2026. Ata entón a web amosa unha conta atrás.
 2. GitHub: sube todos estes arquivos ao repositorio, mantendo os cartafoles `css`, `js` e `sql`.
 3. Vercel: **Add New → Project**, importa o repositorio, deixa **Framework Preset: Other** e preme **Deploy**.
 
 Se a páxina non consegue conectar con Supabase, funciona en modo demo cos votos simulados.
+
+## Versión
+
+A versión actual vese ao final do calendario (p. ex. «Dicotomías v1.1 · 2026-11-23 · en liña»). Se en Vercel ves un número anterior, aínda non se publicou a última.
+
+Cada vez que cambies algo, sube o número en dous sitios:
+1. `js/config.js`: `VERSION` e `VERSION_DATE`.
+2. `index.html`: o `?v=` dos arquivos css e js (obriga aos navegadores a descargar a versión nova).
 
 Feito by ancho.

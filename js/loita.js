@@ -1,4 +1,4 @@
-/* Dicotomías · motor da loita, escena e render */
+/* Dicotomías · motor da loita */
 /* ===== motor da loita: segue a evolución dos votos ao longo do día ===== */
 let F={},fight=null,pops=[],parts=[],clock=0,hitStop=0,cam=0,speed=1,last=performance.now();
 const WORDS=["PAF!","ZAS!","POW!","PUM!","CROC!","PLOF!"];

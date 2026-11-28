@@ -53,8 +53,9 @@ $$;
 create or replace function dil_cargar() returns json
 language sql stable security definer set search_path = public as $$
   select json_build_object(
-    'hoxe',  dil_hoxe(),
-    'total', dil_total(),
+    'hoxe',   dil_hoxe(),
+    'estrea', (select min(dia) from dil_dias),
+    'total',  dil_total(),
     'dias',  coalesce((
       select json_agg(json_build_object(
                'dilema', d.dilema,
@@ -83,9 +84,9 @@ $$;
 
 grant execute on function dil_cargar(), dil_total(), dil_votar(text, uuid, text, text) to anon, authenticated;
 
--- 4) Calendario: un dilema ao día comezando HOXE (o día en que executes isto)
+-- 4) Calendario: un dilema ao día desde a estrea, o 1 de novembro de 2026
 insert into dil_dias (dia, dilema)
-select dil_hoxe() + (n - 1)::int, d
+select date '2026-11-01' + (n - 1)::int, d
 from unnest(array[
   'tortilla','mascota','bichos','cafe','vacacions','madrugar','dor',
   'xeado','cama','chocolate','temperatura','aviao','pan','vater',

@@ -1,4 +1,4 @@
-/* Dicotomías · textos da interface en galego, castelán, catalán, éuscaro e inglés */
+/* Dicotomías · textos nas cinco linguas */
 /* ===== textos ===== */
 const I18N={
  gl:{prefer:"Que prefires?",worse:"Que é peor?",askVote:"Vota o teu bando",askPredict:"E quen cres que gañará?",hintPredict:"Se acertas, sumas un punto.",waitTitle:"Xa votaches!",yourVote:"O teu voto",bet:"A túa aposta",already:"Xa votaron {n} persoas",revealIn:"A loita é á medianoite. Faltan",simulate:"Simular o peche do día",fighting:"Loitando…",skip:"Saltar »",wins:"Gaña",worstIs:"O peor",tie:"Empate! KO dobre",votes:"votos",replay:"Repetir a loita",right:"Acertaches! +1",wrong:"Fallaches",noPart:"Este día non votaches.",today:"Hoxe",yesterday:"Onte",archive:"Arquivo",open:"Aberto",voted:"Votado",dayChart:"Como foi o día",fight:"LOITA!",pts:"Puntos de aposta",reset:"Reiniciar a proba",proto:"Prototipo: os votos alleos son simulados e todo se garda só neste dispositivo.",close:"Pechar"},
@@ -12,6 +12,9 @@ const EXTRA={gl:{askVoteW:"Vota o que che pareza PEOR",askPredictW:"E que cres q
 for(const l in EXTRA)Object.assign(I18N[l],EXTRA[l]);
 const EXTRA2={gl:{err:"Non se puido gardar o voto. Proba de novo.",protoOn:"Versión en liña: os votos son reais e cóntanse xuntos en todas as linguas."},es:{err:"No se pudo guardar el voto. Inténtalo de nuevo.",protoOn:"Versión en línea: los votos son reales y se cuentan juntos en todos los idiomas."},ca:{err:"No s’ha pogut desar el vot. Torna-ho a provar.",protoOn:"Versió en línia: els vots són reals i es compten junts en totes les llengües."},eu:{err:"Ezin izan da botoa gorde. Saiatu berriro.",protoOn:"Lineako bertsioa: botoak benetakoak dira eta hizkuntza guztietan batera zenbatzen dira."},en:{err:"Your vote couldn’t be saved. Please try again.",protoOn:"Online version: votes are real and counted together across all languages."}};
 for(const l in EXTRA2)Object.assign(I18N[l],EXTRA2[l]);
+const EXTRA3={gl:{soonTag:"Estrea: {d}",soonTitle:"O primeiro combate chega moi pronto!",soonIn:"Faltan",soonNote:"Volve ese día para votar o teu bando."},es:{soonTag:"Estreno: {d}",soonTitle:"¡El primer combate llega muy pronto!",soonIn:"Faltan",soonNote:"Vuelve ese día para votar tu bando."},ca:{soonTag:"Estrena: {d}",soonTitle:"El primer combat arriba molt aviat!",soonIn:"Falten",soonNote:"Torna aquell dia per votar el teu bàndol."},eu:{soonTag:"Estreinaldia: {d}",soonTitle:"Lehen borroka laster dator!",soonIn:"Falta da",soonNote:"Itzuli egun horretan zure taldea bozkatzeko."},en:{soonTag:"Launch: {d}",soonTitle:"The first fight is coming soon!",soonIn:"Starts in",soonNote:"Come back that day to pick your side."}};
+for(const l in EXTRA3)Object.assign(I18N[l],EXTRA3[l]);
+let PRE=null;
 const FLAGS={
  gl:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><polygon points="0,0 4.5,0 30,17 30,20 25.5,20 0,3" fill="#3a8fd6"/></svg>',
  es:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>',
