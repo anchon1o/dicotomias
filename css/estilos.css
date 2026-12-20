@@ -83,6 +83,19 @@ button:focus-visible{outline:3px dashed var(--a);outline-offset:3px}
 .foot{margin-top:6px;color:var(--muted);font-size:14px}
 .foot p{margin:0 0 6px}
 .link{background:none;border:0;padding:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.seg label{position:relative}.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;border:3px solid var(--line);border-radius:12px;padding:9px 6px;font-weight:800;cursor:pointer;background:var(--surface)}
+.seg input:checked+span{background:var(--gold);color:#1b1730}.seg .w input:checked+span{background:var(--worse);color:#fff}
+.seg input:focus-visible+span{outline:3px dashed var(--a);outline-offset:2px}
+.fl{display:block;margin:0 0 10px;font-weight:600;font-size:14px}
+.fl input{display:block;width:100%;margin-top:4px;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font:16px "Rubik",sans-serif;background:var(--surface);color:var(--ink)}
+.fl input:focus-visible{outline:3px dashed var(--a);outline-offset:1px}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+.ab .fl.a input{background:var(--a-soft)}.ab .fl.b input{background:var(--b-soft)}
+.ab .vs{font-family:"Bowlby One",Impact,sans-serif;padding-bottom:22px}
+.pmsg{min-height:1.4em;margin:4px 0 10px;font-weight:600}
+.pmsg.ok{color:var(--ok)}.pmsg.bad{color:var(--bad)}
 .gal h3{margin:16px 0 6px;font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:17px}
 .galname{font-weight:800;font-size:14px;margin:6px 0 4px}
 .galrow{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#ffd447;border:3px solid var(--line);border-radius:14px;padding:4px}

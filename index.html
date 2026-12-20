@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<link rel="stylesheet" href="css/estilos.css?v=1.2">
+<link rel="stylesheet" href="css/estilos.css?v=1.3">
 </head>
 <body>
 <div class="app">
@@ -17,6 +17,7 @@
     <div class="logo"><span class="ra">DICO</span><span class="rb">TOMÍAS</span></div>
     <div class="right">
       <div class="pts" id="pts">★ 0</div>
+      <button class="icon" id="propBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
       <button class="icon" id="archBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
       <div class="lang">
         <button class="flagbtn" id="flagbtn" aria-haspopup="true" aria-expanded="false"></button>
@@ -44,6 +45,27 @@
   </div>
 </div>
 
+<div class="sheet" id="prop" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="propT">
+    <div class="sheet-h"><h2 id="propT"></h2><button class="btn ghost" id="propClose"></button></div>
+    <form id="propForm" novalidate>
+      <p class="hint" id="propIntro"></p>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="ptipo" value="prefer" checked><span id="pPrefer"></span></label>
+        <label class="w"><input type="radio" name="ptipo" value="worse"><span id="pWorse"></span></label>
+      </div>
+      <label class="fl"><span id="pTemaL"></span><input id="pTema" maxlength="40" autocomplete="off"></label>
+      <div class="ab">
+        <label class="fl a"><span id="pAL"></span><input id="pA" maxlength="50" required autocomplete="off"></label>
+        <span class="vs">VS</span>
+        <label class="fl b"><span id="pBL"></span><input id="pB" maxlength="50" required autocomplete="off"></label>
+      </div>
+      <label class="fl"><span id="pAliasL"></span><input id="pAlias" maxlength="24" autocomplete="nickname"></label>
+      <p class="pmsg" id="pMsg" role="status"></p>
+      <button class="btn" id="pSend" type="submit"></button>
+    </form>
+  </div>
+</div>
 <div class="sheet" id="gal" hidden>
   <div class="sheet-in" role="dialog" aria-modal="true">
     <div class="sheet-h"><h2 id="galT"></h2><button class="btn ghost" id="galClose"></button></div>
@@ -51,12 +73,12 @@
   </div>
 </div>
 
-<script src="js/config.js?v=1.2"></script>
-<script src="js/textos.js?v=1.2"></script>
-<script src="js/dilemas.js?v=1.2"></script>
-<script src="js/estado.js?v=1.2"></script>
-<script src="js/personaxes.js?v=1.2"></script>
-<script src="js/loita.js?v=1.2"></script>
-<script src="js/app.js?v=1.2"></script>
+<script src="js/config.js?v=1.3"></script>
+<script src="js/textos.js?v=1.3"></script>
+<script src="js/dilemas.js?v=1.3"></script>
+<script src="js/estado.js?v=1.3"></script>
+<script src="js/personaxes.js?v=1.3"></script>
+<script src="js/loita.js?v=1.3"></script>
+<script src="js/app.js?v=1.3"></script>
 </body>
 </html>

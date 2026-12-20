@@ -75,5 +75,26 @@ const TX3={
   const t={};for(const l in TX3[id]){const[x,y,z]=TX3[id][l];t[l]={t:x,a:y,b:z};}
   D.push({id,ago:28+k,type,a,b,total:7300+((k*1129)%3600),shares:mkShares(base,tr,k+40),txt:t});
 });
+/* tanda 4: roupa, pasta e cubertos */
+const TX4={
+ capucha:{gl:["Sudadeira","Con carapucha","Sen carapucha"],es:["Sudadera","Con capucha","Sin capucha"],ca:["Dessuadora","Amb caputxa","Sense caputxa"],eu:["Izerdi-jertsea","Txanoarekin","Txanorik gabe"],en:["Sweatshirt","Hooded","No hood"]},
+ calcetincor:{gl:["Calcetíns","Brancos","Negros"],es:["Calcetines","Blancos","Negros"],ca:["Mitjons","Blancs","Negres"],eu:["Galtzerdiak","Zuriak","Beltzak"],en:["Socks","White","Black"]},
+ pantalons:{gl:["Pantalóns","Vaqueiros","Chándal"],es:["Pantalones","Vaqueros","Chándal"],ca:["Pantalons","Texans","Xandall"],eu:["Prakak","Bakeroak","Txandala"],en:["Trousers","Jeans","Joggers"]},
+ manga:{gl:["Camiseta","Manga curta","Manga longa"],es:["Camiseta","Manga corta","Manga larga"],ca:["Samarreta","Màniga curta","Màniga llarga"],eu:["Elastikoa","Mahuka motza","Mahuka luzea"],en:["T-shirt","Short sleeves","Long sleeves"]},
+ cordons:{gl:["Zapatillas","Cordóns","Velcro"],es:["Zapatillas","Cordones","Velcro"],ca:["Bambes","Cordons","Velcro"],eu:["Zapatilak","Lokarriak","Belkroa"],en:["Trainers","Laces","Velcro"]},
+ paraugas:{gl:["Paraugas","Grande","Pregable"],es:["Paraguas","Grande","Plegable"],ca:["Paraigua","Gran","Plegable"],eu:["Aterkia","Handia","Tolesgarria"],en:["Umbrella","Big","Folding"]},
+ reloxo:{gl:["Reloxo","De agullas","Dixital"],es:["Reloj","De agujas","Digital"],ca:["Rellotge","D’agulles","Digital"],eu:["Erlojua","Orratzduna","Digitala"],en:["Watch","Analogue","Digital"]},
+ raias:{gl:["Estampado clásico","Raias","Cadros"],es:["Estampado clásico","Rayas","Cuadros"],ca:["Estampat clàssic","Ratlles","Quadres"],eu:["Estanpatu klasikoa","Marrak","Koadroak"],en:["Classic pattern","Stripes","Checks"]},
+ bolas:{gl:["Estampado alegre","Bólas","Flores"],es:["Estampado alegre","Lunares","Flores"],ca:["Estampat alegre","Pics","Flors"],eu:["Estanpatu alaia","Puntuak","Loreak"],en:["Fun pattern","Polka dots","Flowers"]},
+ axuste:{gl:["Roupa","Ancha","Axustada"],es:["Ropa","Ancha","Ajustada"],ca:["Roba","Ampla","Ajustada"],eu:["Arropa","Zabala","Estua"],en:["Clothes","Baggy","Tight"]},
+ pasta:{gl:["Pasta","Macarróns","Espaguetes"],es:["Pasta","Macarrones","Espaguetis"],ca:["Pasta","Macarrons","Espaguetis"],eu:["Pasta","Makarroiak","Espagetiak"],en:["Pasta","Macaroni","Spaghetti"]},
+ cubertos:{gl:["Cubertos","Culler","Garfo"],es:["Cubiertos","Cuchara","Tenedor"],ca:["Coberts","Cullera","Forquilla"],eu:["Mahai-tresnak","Koilara","Sardexka"],en:["Cutlery","Spoon","Fork"]}
+};
+[["capucha","hoodie","sweat",.62],["calcetincor","sockW","sockB",.55],["pantalons","jeans","joggers",.49],["manga","tShort","tLong",.57],["cordons","shoeLace","shoeVelcro",.78],["paraugas","umbBig","umbFold",.41],
+ ["reloxo","watchA","watchD",.66],["raias","stripes","plaid",.52],["bolas","dots","flowers",.38],["axuste","baggy","tight",.69],["pasta","macaroni","spaghetti",.36],["cubertos","spoon","fork",.47]].forEach(([id,a,b,base],k)=>{
+  const t={};for(const l in TX4[id]){const[x,y,z]=TX4[id][l];t[l]={t:x,a:y,b:z};}
+  D.push({id,ago:40+k,type:"prefer",a,b,total:7100+((k*1013)%3700),shares:mkShares(base,(k%3-1)*.06,k+60),txt:t});
+});
+
 
 
