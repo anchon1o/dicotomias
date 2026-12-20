@@ -30,7 +30,7 @@ O botón «+» abre un formulario para propoñer dicotomías. Gárdanse en Supab
 
 ## Versión
 
-A versión actual vese ao final do calendario (p. ex. «Dicotomías v1.3 · 2026-12-20 · en liña»). Se en Vercel ves un número anterior, aínda non se publicou a última.
+A versión actual vese ao final do calendario (p. ex. «Dicotomías v1.4 · 2026-12-20 · en liña»). Se en Vercel ves un número anterior, aínda non se publicou a última.
 
 Cada vez que cambies algo, sube o número en dous sitios:
 1. `js/config.js`: `VERSION` e `VERSION_DATE`.

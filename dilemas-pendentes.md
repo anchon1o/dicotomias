@@ -1,6 +1,6 @@
 # Dicotomías elixidas pendentes de debuxar
 
-Elixidas por ancho o 20/12/2026. Xa feitas: tandas 1-4 (52 dilemas). Cando se debuxe unha, quítase de aquí.
+Elixidas por ancho o 20/12/2026. Xa feitas: tandas 1-5 (64 dilemas). Cando se debuxe unha, quítase de aquí.
 
 ## Superpoderes e hipotéticos
 - Volar / Ser invisible
@@ -18,27 +18,16 @@ Elixidas por ancho o 20/12/2026. Xa feitas: tandas 1-4 (52 dilemas). Cando se de
 - Hablar siempre en verso / Cantar siempre como en la ópera
 
 ## Comida e bebida
-- Patatas fritas / Puré de patatas
-- Pizza / Lasaña
-- Ajo / Cebolla
-- Leche fría / Leche caliente
-- Limonada / Naranjada
-- Turrón duro / Turrón blando
-- Uvas con pepitas / Sin pepitas
 
 ## Casa, durmir e hixiene
-- Escaleras / Ascensor
 - Vecinos que saludan / Vecinos invisibles
 - Mesa redonda / Mesa cuadrada
 - Dormir con luz / A oscuras
 - Posponer la alarma / Levantarse a la primera
-- Hamaca / Colchón
 - Manta pesada / Sábana fina
 - Secador / Pelo al aire
 - Ducha rápida / Ducha larga
 - Desodorante en spray / En barra
-- Gafas / Lentillas
-- Crema solar / Sombra
 - Masaje de pies / Masaje de espalda
 
 ## Tecnoloxía e internet

@@ -95,6 +95,27 @@ const TX4={
   const t={};for(const l in TX4[id]){const[x,y,z]=TX4[id][l];t[l]={t:x,a:y,b:z};}
   D.push({id,ago:40+k,type:"prefer",a,b,total:7100+((k*1013)%3700),shares:mkShares(base,(k%3-1)*.06,k+60),txt:t});
 });
+/* tanda 5: gala, comida, bebida e descanso */
+const TX5={
+ gafas:{gl:["Para ver ben","Gafas","Lentillas"],es:["Para ver bien","Gafas","Lentillas"],ca:["Per veure-hi bé","Ulleres","Lents de contacte"],eu:["Ondo ikusteko","Betaurrekoak","Ukipen-lenteak"],en:["To see clearly","Glasses","Contact lenses"]},
+ pajarita:{gl:["De gala","Gravata de lazo","Gravata"],es:["De gala","Pajarita","Corbata"],ca:["De gala","Corbatí","Corbata"],eu:["Galako jantzia","Papillon gorbata","Gorbata"],en:["Black tie","Bow tie","Necktie"]},
+ patacas:{gl:["Patacas","Fritidas","En puré"],es:["Patatas","Fritas","En puré"],ca:["Patates","Fregides","En puré"],eu:["Patatak","Frijituak","Purea"],en:["Potatoes","Fries","Mashed"]},
+ italiano:{gl:["Italiano","Pizza","Lasaña"],es:["Italiano","Pizza","Lasaña"],ca:["Italià","Pizza","Lasanya"],eu:["Italiarra","Pizza","Lasaña"],en:["Italian night","Pizza","Lasagne"]},
+ allo:{gl:["Na cociña","Allo","Cebola"],es:["En la cocina","Ajo","Cebolla"],ca:["A la cuina","All","Ceba"],eu:["Sukaldean","Baratxuria","Tipula"],en:["In the kitchen","Garlic","Onion"]},
+ leite:{gl:["Leite","Frío","Quente"],es:["Leche","Fría","Caliente"],ca:["Llet","Freda","Calenta"],eu:["Esnea","Hotza","Beroa"],en:["Milk","Cold","Hot"]},
+ refresco:{gl:["Refresco","Limoada","Laranxada"],es:["Refresco","Limonada","Naranjada"],ca:["Refresc","Llimonada","Taronjada"],eu:["Freskagarria","Limonada","Laranjada"],en:["Soft drink","Lemonade","Orangeade"]},
+ turron:{gl:["Turrón","Duro","Brando"],es:["Turrón","Duro","Blando"],ca:["Torró","Dur","Tou"],eu:["Turroia","Gogorra","Biguna"],en:["Turrón","Hard","Soft"]},
+ uvas:{gl:["Uvas","Con pebidas","Sen pebidas"],es:["Uvas","Con pepitas","Sin pepitas"],ca:["Raïm","Amb pinyols","Sense pinyols"],eu:["Mahatsa","Hazidunak","Hazirik gabeak"],en:["Grapes","With seeds","Seedless"]},
+ subir:{gl:["Para subir","Escaleiras","Ascensor"],es:["Para subir","Escaleras","Ascensor"],ca:["Per pujar","Escales","Ascensor"],eu:["Igotzeko","Eskailerak","Igogailua"],en:["Going up","Stairs","Lift"]},
+ hamaca:{gl:["Para descansar","Hamaca","Colchón"],es:["Para descansar","Hamaca","Colchón"],ca:["Per descansar","Hamaca","Matalàs"],eu:["Atseden hartzeko","Hamaka","Koltxoia"],en:["To rest","Hammock","Mattress"]},
+ solcrema:{gl:["Contra o sol","Crema solar","Sombra"],es:["Contra el sol","Crema solar","Sombra"],ca:["Contra el sol","Crema solar","Ombra"],eu:["Eguzkiaren aurka","Eguzki-krema","Itzala"],en:["Beating the sun","Sunscreen","Shade"]}
+};
+[["gafas","glasses","lens",.58],["pajarita","bowtie","tie",.46],["patacas","fries","mash",.71],["italiano","pizza","lasagna",.55],["allo","garlic","onion",.44],["leite","milkCold","milkHot",.39],
+ ["refresco","lemonade","juiceClear",.61],["turron","turronHard","turronSoft",.48],["uvas","grapesSeed","grapesNo",.22],["subir","stairs","elevator",.37],["hamaca","hammock","mattress",.34],["solcrema","sunscreen","umbBig",.42]].forEach(([id,a,b,base],k)=>{
+  const t={};for(const l in TX5[id]){const[x,y,z]=TX5[id][l];t[l]={t:x,a:y,b:z};}
+  D.push({id,ago:52+k,type:"prefer",a,b,total:7000+((k*941)%3800),shares:mkShares(base,((k+1)%3-1)*.07,k+80),txt:t});
+});
+
 
 
 
