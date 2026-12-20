@@ -182,7 +182,7 @@ function frame(now){
   update(dt);
   /* marcador sempre arriba; a escena escala para encher o espazo que queda e céntrase nel */
   const cw=cv.width,ch=cv.height,hs=Math.min(cw/320,ch/260),hudH=58*hs;
-  const s=Math.min(cw/300,(ch-hudH)/158),ox=(cw-320*s)/2,oy=hudH+(ch-hudH-158*s)/2-42*s;
+  const s=Math.min(cw/262,(ch-hudH)/158),ox=(cw-320*s)/2,oy=hudH+(ch-hudH-158*s)/2-42*s;
   c.setTransform(1,0,0,1,0,0);bgScreen(c,cw,ch,s,ox,oy);
   const jx=(Math.random()-.5)*cam*s,jy=(Math.random()-.5)*cam*s;
   c.setTransform(s,0,0,s,ox+jx,oy+jy);

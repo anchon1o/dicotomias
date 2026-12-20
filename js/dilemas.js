@@ -55,4 +55,25 @@ const TX2={
   const t={};for(const l in TX2[id]){const[x,y,z]=TX2[id][l];t[l]={t:x,a:y,b:z};}
   D.push({id,ago:17+k,type:"prefer",a,b,total:7600+((k*977)%3400),shares:mkShares(base,tr,k+20),txt:t});
 });
+/* tanda 3: ocio, xente e «que é peor?» */
+const TX3={
+ vo:{gl:["Series e pelis","Versión orixinal","Dobrada"],es:["Series y pelis","Versión original","Doblada"],ca:["Sèries i pel·lis","Versió original","Doblada"],eu:["Telesailak eta filmak","Jatorrizko bertsioa","Bikoiztuta"],en:["Films & series","Original version","Dubbed"]},
+ xogos:{gl:["Para xogar","Xogos de mesa","Videoxogos"],es:["Para jugar","Juegos de mesa","Videojuegos"],ca:["Per jugar","Jocs de taula","Videojocs"],eu:["Jolasteko","Mahai-jokoak","Bideojokoak"],en:["Game night","Board games","Video games"]},
+ falar:{gl:["Na conversa","Falar","Escoitar"],es:["En la conversación","Hablar","Escuchar"],ca:["A la conversa","Parlar","Escoltar"],eu:["Elkarrizketan","Hitz egin","Entzun"],en:["In a chat","Talking","Listening"]},
+ verdade:{gl:["Sinceridade","Verdade que doe","Mentira piadosa"],es:["Sinceridad","Verdad que duele","Mentira piadosa"],ca:["Sinceritat","Veritat que fa mal","Mentida piadosa"],eu:["Zintzotasuna","Min ematen duen egia","Gezur errukiorra"],en:["Honesty","A painful truth","A white lie"]},
+ cantar:{gl:["Cantar a todo pulmón","Na ducha","No coche"],es:["Cantar a pleno pulmón","En la ducha","En el coche"],ca:["Cantar a ple pulmó","A la dutxa","Al cotxe"],eu:["Ozen abesteko","Dutxan","Autoan"],en:["Singing your heart out","In the shower","In the car"]},
+ razon:{gl:["Nunha discusión","Ter razón","Ter paz"],es:["En una discusión","Tener razón","Tener paz"],ca:["En una discussió","Tenir raó","Tenir pau"],eu:["Eztabaida batean","Arrazoia izan","Bakea izan"],en:["In an argument","Being right","Having peace"]},
+ hipo:{gl:["Molestias do corpo","Hipo","Esbirro que non sae"],es:["Molestias del cuerpo","Hipo","Estornudo que no sale"],ca:["Molèsties del cos","Singlot","Esternut que no surt"],eu:["Gorputzeko eragozpenak","Zotina","Ateratzen ez den doministikua"],en:["Body annoyances","Hiccups","A sneeze that won’t come"]},
+ lingua:{gl:["Pobre lingua","Queimala","Mordela"],es:["Pobre lengua","Quemártela","Mordértela"],ca:["Pobra llengua","Cremar-te-la","Mossegar-te-la"],eu:["Mihi gaixoa","Erretzea","Hozka egitea"],en:["Poor tongue","Burning it","Biting it"]},
+ corte:{gl:["Pequenas dores","Corte cun papel","Golpe coa esquina da mesa"],es:["Pequeños dolores","Corte con un papel","Golpe con la esquina de la mesa"],ca:["Petits mals","Tall amb un paper","Cop amb la cantonada de la taula"],eu:["Min txikiak","Paperarekin ebakia","Mahai-ertzarekin kolpea"],en:["Little pains","Paper cut","Table-corner bump"]},
+ escribir:{gl:["Na hora de escribir","Bolígrafo sen tinta","Lapis sen punta"],es:["A la hora de escribir","Bolígrafo sin tinta","Lápiz sin punta"],ca:["A l’hora d’escriure","Bolígraf sense tinta","Llapis sense punta"],eu:["Idazteko orduan","Tintarik gabeko boligrafoa","Puntarik gabeko arkatza"],en:["Time to write","Pen out of ink","Blunt pencil"]},
+ ruido:{gl:["Ruídos na mesa","Mastigar con ruído","Sorber con ruído"],es:["Ruidos en la mesa","Masticar con ruido","Sorber con ruido"],ca:["Sorolls a taula","Mastegar fent soroll","Xarrupar fent soroll"],eu:["Mahaiko zaratak","Zarataka murtxikatzea","Zarataka xurgatzea"],en:["Noises at the table","Loud chewing","Loud slurping"]},
+ chirrido:{gl:["Arrepíos","Unllas no encerado","Garfo no prato"],es:["Escalofríos","Uñas en la pizarra","Tenedor en el plato"],ca:["Calfreds","Ungles a la pissarra","Forquilla al plat"],eu:["Hotzikarak","Azazkalak arbelean","Sardexka platerean"],en:["Shivers","Nails on a chalkboard","Fork on a plate"]}
+};
+[["vo","tvSub","mic",.46,.05,"prefer"],["xogos","die","pad",.58,-.04,"prefer"],["falar","speech","earR",.33,.02,"prefer"],["verdade","cactus","candy",.64,-.08,"prefer"],["cantar","duck","car",.41,.12,"prefer"],["razon","trophy","dove",.28,-.02,"prefer"],
+ ["hipo","hicBubble","nose",.47,.06,"worse"],["lingua","croqueta","tooth",.62,-.03,"worse"],["corte","paper","table",.39,.1,"worse"],["escribir","pen","pencil",.68,0,"worse"],["ruido","chips","ramen",.44,-.07,"worse"],["chirrido","chalk","fork",.71,-.02,"worse"]].forEach(([id,a,b,base,tr,type],k)=>{
+  const t={};for(const l in TX3[id]){const[x,y,z]=TX3[id][l];t[l]={t:x,a:y,b:z};}
+  D.push({id,ago:28+k,type,a,b,total:7300+((k*1129)%3600),shares:mkShares(base,tr,k+40),txt:t});
+});
+
 

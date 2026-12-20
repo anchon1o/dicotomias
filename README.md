@@ -26,7 +26,7 @@ Se a páxina non consegue conectar con Supabase, funciona en modo demo cos votos
 
 ## Versión
 
-A versión actual vese ao final do calendario (p. ex. «Dicotomías v1.1 · 2026-11-23 · en liña»). Se en Vercel ves un número anterior, aínda non se publicou a última.
+A versión actual vese ao final do calendario (p. ex. «Dicotomías v1.2 · 2026-12-20 · en liña»). Se en Vercel ves un número anterior, aínda non se publicou a última.
 
 Cada vez que cambies algo, sube o número en dous sitios:
 1. `js/config.js`: `VERSION` e `VERSION_DATE`.
