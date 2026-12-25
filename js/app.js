@@ -29,10 +29,10 @@ function renderHead(){
   $("flagmenu").innerHTML=LANGS.filter(l=>l!==st.lang).map(l=>`<button class="flagopt" data-l="${l}" aria-label="${l}">${FLAGS[l]}</button>`).join("");
   $("pts").textContent="★ "+points();$("pts").title=T("pts");
   $("archBtn").setAttribute("aria-label",T("archive"));
-  $("kind").textContent=d.type==="worse"?"👎 "+T("worse"):d.type==="gana"?"🥊 "+T("gana"):d.type==="trono"?"👑 "+T("trono"):T("prefer");
+  $("kind").textContent=d.type==="worse"?"👎 "+T("worse"):T("prefer");
   document.body.classList.toggle("worse",d.type==="worse");
   $("kind").className="kind"+(d.type==="worse"?" worse":"");
-  $("date").textContent=dayLabel(d)+(d.sec&&d.sec!=="peor"?", "+SECCIONS[d.sec][L5.indexOf(st.lang)].toLowerCase():"");
+  $("date").textContent=dayLabel(d);
   if(stage==="soon"){let ds;try{ds=new Date(PRE+"T12:00:00").toLocaleDateString(LOCALE[st.lang],{day:"numeric",month:"long"});}catch(e){ds=PRE;}$("kind").textContent=T("soonTag").replace("{d}",ds);$("date").textContent="";}
   $("topic").textContent=X(d).t;
 }
@@ -47,7 +47,7 @@ function renderPanel(){
     const[a,b]=totals(d),tot=a+b,pa=tot?Math.round(a/tot*1000)/10:50,pb=Math.round((100-pa)*10)/10,w=winnerOf(d);
     let mine=`<p class="mine">${T("noPart")}</p>`;
     if(v){const ok=v.p===w;mine=`<p class="mine">${T("yourVote")}: <b>${X(d)[v.v]}</b><br>${T("bet")}: <b>${X(d)[v.p]}</b> · <span class="${ok?"ok":"bad"}">${v.late?(ok?T("rightLate"):T("wrong")):ok?T("right"):T("wrong")}</span></p>`;}
-    if(!tot){p.innerHTML=`<p class="winner">${T("nobody")}</p>${d.pechado?`<p class="mine">${T("nobodyTxt")}</p>${lateBtn()}`:`<button class="btn" data-act="reopen">${T("first")}</button>`}`;return;}
+    if(!tot){p.innerHTML=`<p class="winner">${T("nobody")}</p><button class="btn" data-act="reopen">${T("first")}</button>`;return;}
     p.innerHTML=`<p class="winner">${w?`${d.type==="worse"?T("worstIs"):T("wins")}: ${X(d)[w]}`:T("tie")}</p>
       <div class="vbar"><div class="va" style="width:${pa}%">${pa>=14?fmt(pa,1)+" %":""}</div><div class="vb" style="width:${pb}%">${pb>=14?fmt(pb,1)+" %":""}</div></div>
       <div class="legend"><span>${X(d).a}: ${fmt(a)} ${T("votes")}</span><span>${X(d).b}: ${fmt(b)} ${T("votes")}</span></div>
@@ -56,8 +56,8 @@ function renderPanel(){
   }
 }
 /* días atrasados sen xogar: o máis recente. Devolve índice+1 (0 = non queda ningún) */
-function lateNext(){let m=-1;D.forEach((d,i)=>{if(ONLINE&&i!==cur&&d.ago>0&&!d.pechado&&!st.votes[d.id]&&(m<0||d.ago<D[m].ago))m=i;});return m+1;}
-function lateN(){return D.filter(d=>ONLINE&&d.ago>0&&!d.pechado&&!st.votes[d.id]).length;}
+function lateNext(){let m=-1;D.forEach((d,i)=>{if(ONLINE&&i!==cur&&d.ago>0&&!st.votes[d.id]&&(m<0||d.ago<D[m].ago))m=i;});return m+1;}
+function lateN(){return D.filter(d=>ONLINE&&d.ago>0&&!st.votes[d.id]).length;}
 const lateBtn=()=>lateNext()?`<button class="btn" data-act="late">${T("late").replace("{n}",lateN())}</button>`:"";
 function renderAll(){renderHead();renderPanel();}
 function runFight(){
@@ -67,7 +67,7 @@ function runFight(){
 function openDay(i){
   cur=i;pending=null;resetFighters(D[i]);
   const d=D[i];
-  if(isClosed(d)&&ONLINE&&!d.pechado&&!st.votes[d.id]){stage="vote";renderAll();}
+  if(isClosed(d)&&ONLINE&&!st.votes[d.id]){stage="vote";renderAll();}
   else if(isClosed(d))runFight();
   else{stage=st.votes[d.id]?"wait":"vote";renderAll();}
 }
@@ -108,11 +108,11 @@ function renderArchive(){
   for(let dd=1;dd<=days;dd++){
     const i=byDay[ymd(new Date(y,m,dd))],isT=y===today.getFullYear()&&m===today.getMonth()&&dd===today.getDate();
     if(i==null){cells+=`<span class="cd-day empty${isT?" today":""}"><span class="num">${dd}</span></span>`;continue;}
-    const d=D[i],v=st.votes[d.id],w=isClosed(d)&&(v||d.pechado||!ONLINE)?winnerOf(d):null;
+    const d=D[i],v=st.votes[d.id],w=isClosed(d)&&(v||!ONLINE)?winnerOf(d):null;
     const im=s=>`<img class="${w&&w!==s?"l":""}" src="${iconURL(d[s])}" alt="">`;
-    cells+=`<button class="cd-day${i===cur?" on":""}${ONLINE&&!v&&!d.pechado&&d.ago>0?" falta":""}${isT?" today":""}${d.type==="worse"?" w":""}" data-i="${i}" aria-label="${dayLabel(d)}: ${X(d).t}. ${X(d).a} / ${X(d).b}"><span class="num">${dd}${v?" ✓":""}</span><span class="th">${im("a")}${im("b")}</span></button>`;
+    cells+=`<button class="cd-day${i===cur?" on":""}${ONLINE&&!v&&d.ago>0?" falta":""}${isT?" today":""}${d.type==="worse"?" w":""}" data-i="${i}" aria-label="${dayLabel(d)}: ${X(d).t}. ${X(d).a} / ${X(d).b}"><span class="num">${dd}${v?" ✓":""}</span><span class="th">${im("a")}${im("b")}</span></button>`;
   }
-  $("archList").innerHTML=`<div class="cal-h"><button class="btn ghost" data-nav="-1" aria-label="‹">‹</button><strong>${mName}</strong><button class="btn ghost" data-nav="1" aria-label="›">›</button></div><div class="cal">${wd}${cells}</div>${ONLINE&&D.some(d=>d.id.includes("."))?`<ul class="semana">${SEMANA.map((x,k)=>{let n;try{n=nomeDia(new Date(2024,0,1+k),loc);}catch(e){n="";}return`<li class="${(today.getDay()+6)%7===k?"hoxe":""}"><span>${n}</span><b>${SECCIONS[x][L5.indexOf(st.lang)]}</b></li>`;}).join("")}</ul>`:""}`;
+  $("archList").innerHTML=`<div class="cal-h"><button class="btn ghost" data-nav="-1" aria-label="‹">‹</button><strong>${mName}</strong><button class="btn ghost" data-nav="1" aria-label="›">›</button></div><div class="cal">${wd}${cells}</div>`;
 }
 let calM=null;
 $("archBtn").onclick=()=>{calM=null;renderArchive();$("sheet").hidden=false;};
@@ -193,7 +193,8 @@ async function boot(){
     const r=await Promise.race([sb.rpc("dil_cargar"),new Promise((_,j)=>setTimeout(()=>j("tempo"),6000))]);
     if(r.error||!r.data)throw r.error||"sen datos";
     const data=r.data,hoxe=new Date(data.hoxe+"T12:00:00"),list=[];byIdBase=Object.fromEntries(D.map(d=>[d.id,d]));
-    for(const[d,row]of montarCalendario(data.dias,byIdBase)){d.ago=Math.round((hoxe-new Date(row.dia+"T12:00:00"))/864e5);if(row.a)SV[d.id]={a:row.a,b:row.b};list.push(d);}
+    /* o id pode levar ~2, ~3…: é unha revancha, o mesmo dilema con votos novos */
+    for(const row of data.dias){const base=byIdBase[row.dilema.split("~")[0]];if(!base)continue;const d=Object.assign({},base,{id:row.dilema});d.ago=Math.round((hoxe-new Date(row.dia+"T12:00:00"))/864e5);if(row.a)SV[d.id]={a:row.a,b:row.b};list.push(d);}
     if(!list.length){if(!data.estrea)throw"calendario baleiro";PRE=data.estrea;ONLINE=true;}
     else{D.length=0;D.push(...list);LIVE=data.total||0;ONLINE=true;}
   }catch(e){console.info("Modo demo:",e);}

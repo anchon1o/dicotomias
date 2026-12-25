@@ -9,7 +9,6 @@ Un dilema ao día. Vota o teu bando, aposta quen gañará e á medianoite os dou
 - `js/config.js`: conexión con Supabase (proxecto `xogos`, táboas con prefixo `dil_`).
 - `js/textos.js`: textos en galego, castelán, catalán, éuscaro e inglés.
 - `js/dilemas.js`: os dilemas (un só reconto por dilema, sexa cal sexa a lingua).
-- `js/calendario.js`: seccións da semana, formatos, nomes dos personaxes e o trono.
 - `js/estado.js`: votos e apostas do xogador.
 - `js/personaxes.js`: debuxo vectorial dos personaxes.
 - `js/loita.js`: motor da loita e escena.
@@ -27,15 +26,13 @@ Se a páxina non consegue conectar con Supabase, funciona en modo demo cos votos
 
 ## Calendario
 
-Está na táboa `dil_dias` de Supabase: unha fila por día. Cada día da semana ten a súa sección (`js/calendario.js`):
+Está na táboa `dil_dias` de Supabase: unha fila por día, co id dun dilema de `dilemas.js`. Se o id leva `~2`, `~3`… é unha revancha: o mesmo dilema con votos novos.
 
-- **Luns, para sempre** · **martes, clásico** · **mércores, que é peor?** · **xoves, decisión vital** · **venres, noite de loita** · **sábado absurdo** · **domingo, o trono**.
+Os pares escóllense a man. Nada de mesturas ao azar.
 
-O `dilema` pode ser un clásico de `dilemas.js` (`pizza`), un formato con dous personaxes (`piso.duck.cactus`) ou `trono.AAAA-MM-DD`: a app calcula soa quen ten o trono e quen o reta (quen gañou a loita do venres). Con `~2` ao final repítese un dilema con votos novos.
+Cando haxa un par novo, engádeo a `dilemas.js` e cambia o `dilema` da primeira data futura que teña `~`.
 
-Cando debuxes unha parella nova, engádea a `dilemas.js` e cambia o `dilema` dun martes futuro. Cun personaxe novo, engade tamén o seu nome en `NOMES`.
-
-Os días atrasados pódense votar (non dan puntos), agás o venres e o domingo.
+Os días atrasados pódense votar, pero non dan puntos.
 
 ## Propostas da xente
 
@@ -43,7 +40,7 @@ O botón «+» abre un formulario para propoñer dicotomías. Gárdanse en Supab
 
 ## Versión
 
-A versión actual vese ao final do calendario (p. ex. «Dicotomías v1.4 · 2026-12-20 · en liña»). Se en Vercel ves un número anterior, aínda non se publicou a última.
+A versión actual vese ao final do calendario (p. ex. «Dicotomías v2.1 · 2026-12-25 · en liña»). Se en Vercel ves un número anterior, aínda non se publicou a última.
 
 Cada vez que cambies algo, sube o número en dous sitios:
 1. `js/config.js`: `VERSION` e `VERSION_DATE`.
