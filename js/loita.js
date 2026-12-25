@@ -6,7 +6,7 @@ function mkF(side,obj){const x=side==="a"?POS[2]:POS[3];return{side,obj,d:side==
 function resetFighters(d){F={a:mkF("a",d.a),b:mkF("b",d.b)};fight=null;pops=[];parts=[];hitStop=0;cam=0;speed=1;}
 function buildFight(d){
   const{vA,vB}=series(d,null),tA=sum(vA),tB=sum(vB),tie=tA===tB,win=tie?null:(tA>tB?"a":"b");
-  const totW=tie?tA:(win==="a"?tA:tB),fac={a:1,b:1};if(!tie)fac[other(win)]=.88;
+  const totW=Math.max(1,tie?tA:(win==="a"?tA:tB)),fac={a:1,b:1};if(!tie)fac[other(win)]=.88;
   const actions=[];let acc={a:0,b:0},cA=0,cB=0;
   for(let i=0;i<12;i++){
     acc.a+=100*vA[i]/totW*fac.a;acc.b+=100*vB[i]/totW*fac.b;cA+=vA[i];cB+=vB[i];

@@ -2,9 +2,13 @@
 /* ===== interface ===== */
 const $=id=>document.getElementById(id);
 const fmt=(n,dec)=>n.toLocaleString(LOCALE[st.lang],dec?{minimumFractionDigits:1,maximumFractionDigits:1}:undefined);
+/* moitos móbiles non traen o galego nas datas: poñémolo nós */
+const MESGL="xaneiro febreiro marzo abril maio xuño xullo agosto setembro outubro novembro decembro".split(" "),DIAGL="domingo luns martes mércores xoves venres sábado".split(" ");
+const nomeDia=(dt,loc,curto)=>st.lang==="gl"?(curto?"DLMMXVS"[dt.getDay()]:DIAGL[dt.getDay()]):dt.toLocaleDateString(loc,{weekday:curto?"narrow":"long"});
 function dayLabel(d){
   if(d.ago===0)return T("today");if(d.ago===1)return T("yesterday");
   const dt=new Date();dt.setDate(dt.getDate()-d.ago);
+  if(st.lang==="gl")return`${DIAGL[dt.getDay()]}, ${dt.getDate()} de ${MESGL[dt.getMonth()]}`;
   try{return dt.toLocaleDateString(LOCALE[st.lang],{weekday:"long",day:"numeric",month:"long"});}catch(e){return dt.toDateString();}
 }
 const pickHTML=(d,s,act)=>`<button class="pick ${s}" data-act="${act}" data-s="${s}">${d.type==="worse"&&act==="vote"?`<span class="tw">👎 ${T("worseTag")}</span>`:""}<img src="${iconURL(d[s])}" alt=""><span>${X(d)[s]}</span></button>`;
@@ -25,31 +29,36 @@ function renderHead(){
   $("flagmenu").innerHTML=LANGS.filter(l=>l!==st.lang).map(l=>`<button class="flagopt" data-l="${l}" aria-label="${l}">${FLAGS[l]}</button>`).join("");
   $("pts").textContent="★ "+points();$("pts").title=T("pts");
   $("archBtn").setAttribute("aria-label",T("archive"));
-  $("kind").textContent=d.type==="worse"?"👎 "+T("worse"):T("prefer");
+  $("kind").textContent=d.type==="worse"?"👎 "+T("worse"):d.type==="gana"?"🥊 "+T("gana"):d.type==="trono"?"👑 "+T("trono"):T("prefer");
   document.body.classList.toggle("worse",d.type==="worse");
   $("kind").className="kind"+(d.type==="worse"?" worse":"");
-  $("date").textContent=dayLabel(d);
+  $("date").textContent=dayLabel(d)+(d.sec&&d.sec!=="peor"?", "+SECCIONS[d.sec][L5.indexOf(st.lang)].toLowerCase():"");
   if(stage==="soon"){let ds;try{ds=new Date(PRE+"T12:00:00").toLocaleDateString(LOCALE[st.lang],{day:"numeric",month:"long"});}catch(e){ds=PRE;}$("kind").textContent=T("soonTag").replace("{d}",ds);$("date").textContent="";}
   $("topic").textContent=X(d).t;
 }
 function renderPanel(){
   const d=D[cur],v=st.votes[d.id],p=$("panel");
   if(stage==="soon")p.innerHTML=`<p class="ask">${T("soonTitle")}</p><p class="cd">${T("soonIn")} <b id="cd">${cdLaunch()}</b></p><p class="hint" style="margin:0">${T("soonNote")}</p>`;
-  else if(stage==="vote")p.innerHTML=`<p class="ask">${T(d.type==="worse"?"askVoteW":"askVote")}</p><div class="pair">${pickHTML(d,"a","vote")}${pickHTML(d,"b","vote")}</div>`;
-  else if(stage==="predict")p.innerHTML=`<p class="ask">${T(d.type==="worse"?"askPredictW":"askPredict")}</p><p class="hint">${T("hintPredict")}</p><div class="pair">${pickHTML(d,"a","predict")}${pickHTML(d,"b","predict")}</div>`;
-  else if(stage==="wait")p.innerHTML=`<p class="ask">${T("waitTitle")}</p><div class="tags"><span class="tag ${v.v}">${T("yourVote")}: ${X(d)[v.v]}</span><span class="tag ${v.p}">${T("bet")}: ${X(d)[v.p]}</span></div><p class="count" id="liveN">${T("already").replace("{n}",fmt(liveCount(d)))}</p><p class="cd">${T("revealIn")} <b id="cd">${countdown()}</b></p>${ONLINE?"":`<button class="btn ghost" data-act="simulate">${T("simulate")}</button>`}`;
+  else if(stage==="vote")p.innerHTML=`<p class="ask">${T(d.type==="worse"?"askVoteW":"askVote")}</p><div class="pair">${pickHTML(d,"a","vote")}${pickHTML(d,"b","vote")}</div>${d.ago>0?`<p class="late"><button class="link" data-act="look">${T("look")}</button></p>`:""}`;
+  else if(stage==="predict")p.innerHTML=`<p class="ask">${T(d.type==="worse"?"askPredictW":"askPredict")}</p><p class="hint">${T(d.ago>0?"hintLate":"hintPredict")}</p><div class="pair">${pickHTML(d,"a","predict")}${pickHTML(d,"b","predict")}</div>`;
+  else if(stage==="wait")p.innerHTML=`<p class="ask">${T("waitTitle")}</p><div class="tags"><span class="tag ${v.v}">${T("yourVote")}: ${X(d)[v.v]}</span><span class="tag ${v.p}">${T("bet")}: ${X(d)[v.p]}</span></div><p class="count" id="liveN">${T("already").replace("{n}",fmt(liveCount(d)))}</p><p class="cd">${T("revealIn")} <b id="cd">${countdown()}</b></p>${lateBtn()}${ONLINE?"":`<button class="btn ghost" data-act="simulate">${T("simulate")}</button>`}`;
   else if(stage==="fight")p.innerHTML=`<p class="fighting">${T("fighting")}</p><button class="btn ghost" data-act="skip">${T("skip")}</button>`;
   else{
-    const[a,b]=totals(d),tot=a+b,pa=Math.round(a/tot*1000)/10,pb=Math.round((100-pa)*10)/10,w=winnerOf(d);
+    const[a,b]=totals(d),tot=a+b,pa=tot?Math.round(a/tot*1000)/10:50,pb=Math.round((100-pa)*10)/10,w=winnerOf(d);
     let mine=`<p class="mine">${T("noPart")}</p>`;
-    if(v){const ok=v.p===w;mine=`<p class="mine">${T("yourVote")}: <b>${X(d)[v.v]}</b><br>${T("bet")}: <b>${X(d)[v.p]}</b> · <span class="${ok?"ok":"bad"}">${ok?T("right"):T("wrong")}</span></p>`;}
+    if(v){const ok=v.p===w;mine=`<p class="mine">${T("yourVote")}: <b>${X(d)[v.v]}</b><br>${T("bet")}: <b>${X(d)[v.p]}</b> · <span class="${ok?"ok":"bad"}">${v.late?(ok?T("rightLate"):T("wrong")):ok?T("right"):T("wrong")}</span></p>`;}
+    if(!tot){p.innerHTML=`<p class="winner">${T("nobody")}</p>${d.pechado?`<p class="mine">${T("nobodyTxt")}</p>${lateBtn()}`:`<button class="btn" data-act="reopen">${T("first")}</button>`}`;return;}
     p.innerHTML=`<p class="winner">${w?`${d.type==="worse"?T("worstIs"):T("wins")}: ${X(d)[w]}`:T("tie")}</p>
       <div class="vbar"><div class="va" style="width:${pa}%">${pa>=14?fmt(pa,1)+" %":""}</div><div class="vb" style="width:${pb}%">${pb>=14?fmt(pb,1)+" %":""}</div></div>
       <div class="legend"><span>${X(d).a}: ${fmt(a)} ${T("votes")}</span><span>${X(d).b}: ${fmt(b)} ${T("votes")}</span></div>
       <p class="chartT">${T("dayChart")}</p>${chartSVG(d)}${mine}
-      <button class="btn" data-act="replay">${T("replay")}</button>`;
+      <div class="row"><button class="btn${lateNext()?" ghost":""}" data-act="replay">${T("replay")}</button>${lateBtn()}</div>`;
   }
 }
+/* días atrasados sen xogar: o máis recente. Devolve índice+1 (0 = non queda ningún) */
+function lateNext(){let m=-1;D.forEach((d,i)=>{if(ONLINE&&i!==cur&&d.ago>0&&!d.pechado&&!st.votes[d.id]&&(m<0||d.ago<D[m].ago))m=i;});return m+1;}
+function lateN(){return D.filter(d=>ONLINE&&d.ago>0&&!d.pechado&&!st.votes[d.id]).length;}
+const lateBtn=()=>lateNext()?`<button class="btn" data-act="late">${T("late").replace("{n}",lateN())}</button>`:"";
 function renderAll(){renderHead();renderPanel();}
 function runFight(){
   const d=D[cur];resetFighters(d);stage="fight";renderAll();
@@ -58,26 +67,31 @@ function runFight(){
 function openDay(i){
   cur=i;pending=null;resetFighters(D[i]);
   const d=D[i];
-  if(isClosed(d))runFight();
+  if(isClosed(d)&&ONLINE&&!d.pechado&&!st.votes[d.id]){stage="vote";renderAll();}
+  else if(isClosed(d))runFight();
   else{stage=st.votes[d.id]?"wait":"vote";renderAll();}
 }
 $("panel").addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;const act=b.dataset.act,d=D[cur];
   if(act==="vote"){pending=b.dataset.s;stage="predict";renderPanel();}
   else if(act==="predict"){
-    const vote={v:pending,p:b.dataset.s,h:new Date().getHours()};
+    const vote={v:pending,p:b.dataset.s,h:new Date().getHours()};if(d.ago>0)vote.late=1;
     if(ONLINE){
       p0Disable(true);
       sb.rpc("dil_votar",{p_dilema:d.id,p_device:DEV,p_lado:vote.v,p_aposta:vote.p}).then(r=>{
         if(r.error){alert(T("err"));p0Disable(false);return;}
-        if(r.data&&r.data.total!=null)LIVE=r.data.total;
-        st.votes[d.id]=vote;save();stage="wait";renderAll();
+        if(!vote.late&&r.data&&r.data.total!=null)LIVE=r.data.total;
+        st.votes[d.id]=vote;save();
+        if(vote.late){if(r.data&&r.data.a)SV[d.id]={a:r.data.a,b:r.data.b};runFight();return;}
+        stage="wait";renderAll();
       },()=>{alert(T("err"));p0Disable(false);});
     }else{st.votes[d.id]=vote;save();stage="wait";renderAll();}
   }
   else if(act==="simulate"){st.closed[d.id]=true;save();runFight();}
   else if(act==="skip"){speed=5;}
-  else if(act==="replay")runFight();
+  else if(act==="replay"||act==="look")runFight();
+  else if(act==="reopen")openDay(cur);
+  else if(act==="late"){const i=lateNext();if(i)openDay(i-1);}
 });
 function renderArchive(){
   $("archT").textContent=T("archive");$("sheetClose").textContent=T("close");
@@ -88,17 +102,17 @@ function renderArchive(){
   const byDay={};D.forEach((d,i)=>{const dt=new Date();dt.setDate(dt.getDate()-d.ago);byDay[ymd(dt)]=i;});
   if(!calM){const c0=new Date();c0.setDate(c0.getDate()-D[cur].ago);calM=new Date(c0.getFullYear(),c0.getMonth(),1);}
   const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),lead=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=new Date(),loc=LOCALE[st.lang];
-  let mName;try{mName=first.toLocaleDateString(loc,{month:"long",year:"numeric"});}catch(e){mName=(m+1)+"/"+y;}
-  let wd="";for(let k=0;k<7;k++){let n;try{n=new Date(2024,0,1+k).toLocaleDateString(loc,{weekday:"narrow"});}catch(e){n="LMXJVSD"[k];}wd+=`<span class="wd">${n}</span>`;}
+  let mName;if(st.lang==="gl")mName=`${MESGL[m]} de ${y}`;else try{mName=first.toLocaleDateString(loc,{month:"long",year:"numeric"});}catch(e){mName=(m+1)+"/"+y;}
+  let wd="";for(let k=0;k<7;k++){let n;try{n=nomeDia(new Date(2024,0,1+k),loc,true);}catch(e){n="LMXJVSD"[k];}wd+=`<span class="wd">${n}</span>`;}
   let cells="";for(let k=0;k<lead;k++)cells+="<span></span>";
   for(let dd=1;dd<=days;dd++){
     const i=byDay[ymd(new Date(y,m,dd))],isT=y===today.getFullYear()&&m===today.getMonth()&&dd===today.getDate();
     if(i==null){cells+=`<span class="cd-day empty${isT?" today":""}"><span class="num">${dd}</span></span>`;continue;}
-    const d=D[i],w=isClosed(d)?winnerOf(d):null,v=st.votes[d.id];
+    const d=D[i],v=st.votes[d.id],w=isClosed(d)&&(v||d.pechado||!ONLINE)?winnerOf(d):null;
     const im=s=>`<img class="${w&&w!==s?"l":""}" src="${iconURL(d[s])}" alt="">`;
-    cells+=`<button class="cd-day${i===cur?" on":""}${isT?" today":""}${d.type==="worse"?" w":""}" data-i="${i}" aria-label="${dayLabel(d)}: ${X(d).t}"><span class="num">${dd}${v?" ✓":""}</span><span class="th">${im("a")}${im("b")}</span></button>`;
+    cells+=`<button class="cd-day${i===cur?" on":""}${ONLINE&&!v&&!d.pechado&&d.ago>0?" falta":""}${isT?" today":""}${d.type==="worse"?" w":""}" data-i="${i}" aria-label="${dayLabel(d)}: ${X(d).t}. ${X(d).a} / ${X(d).b}"><span class="num">${dd}${v?" ✓":""}</span><span class="th">${im("a")}${im("b")}</span></button>`;
   }
-  $("archList").innerHTML=`<div class="cal-h"><button class="btn ghost" data-nav="-1" aria-label="‹">‹</button><strong>${mName}</strong><button class="btn ghost" data-nav="1" aria-label="›">›</button></div><div class="cal">${wd}${cells}</div><p class="cal-leg"><span class="sw"></span>${T("worse")}</p>`;
+  $("archList").innerHTML=`<div class="cal-h"><button class="btn ghost" data-nav="-1" aria-label="‹">‹</button><strong>${mName}</strong><button class="btn ghost" data-nav="1" aria-label="›">›</button></div><div class="cal">${wd}${cells}</div>${ONLINE&&D.some(d=>d.id.includes("."))?`<ul class="semana">${SEMANA.map((x,k)=>{let n;try{n=nomeDia(new Date(2024,0,1+k),loc);}catch(e){n="";}return`<li class="${(today.getDay()+6)%7===k?"hoxe":""}"><span>${n}</span><b>${SECCIONS[x][L5.indexOf(st.lang)]}</b></li>`;}).join("")}</ul>`:""}`;
 }
 let calM=null;
 $("archBtn").onclick=()=>{calM=null;renderArchive();$("sheet").hidden=false;};
@@ -153,7 +167,8 @@ function galURL(key,expr){const k=key+"|"+expr;if(GURL[k])return GURL[k];const c
 function renderGallery(){
   $("galT").textContent=GAL[st.lang];$("galClose").textContent=T("close");
   const ex=["normal","hurt","ko","win"];
-  $("galList").innerHTML=D.filter(d=>!d.id.includes("~")).sort((x,y)=>y.ago-x.ago).map(d=>`<h3>${X(d).t}</h3>`+["a","b"].map(s=>`<p class="galname">${X(d)[s]}</p><div class="galrow">${ex.map(e=>`<img src="${galURL(d[s],e)}" alt="">`).join("")}</div>`).join("")).join("");
+  /* só os que xa saíron, para non destripar os clásicos que quedan */
+  $("galList").innerHTML=D.filter(d=>byIdBase[d.id]||!ONLINE).sort((x,y)=>y.ago-x.ago).map(d=>`<h3>${X(d).t}</h3>`+["a","b"].map(s=>`<p class="galname">${X(d)[s]}</p><div class="galrow">${ex.map(e=>`<img src="${galURL(d[s],e)}" alt="">`).join("")}</div>`).join("")).join("");
 }
 $("galBtn").onclick=()=>{$("sheet").hidden=true;renderGallery();$("gal").hidden=false;};
 $("galClose").onclick=()=>{$("gal").hidden=true;};
@@ -170,14 +185,15 @@ function startSoon(){
   $("archBtn").hidden=true;renderAll();requestAnimationFrame(frame);
   setInterval(()=>{if(launchDate()-new Date()<=0){location.reload();return;}const e=$("cd");if(e)e.textContent=cdLaunch();},1000);
 }
+let byIdBase={};
 async function boot(){
   try{
     if(!window.supabase)throw"sen libraria";
     sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});
     const r=await Promise.race([sb.rpc("dil_cargar"),new Promise((_,j)=>setTimeout(()=>j("tempo"),6000))]);
     if(r.error||!r.data)throw r.error||"sen datos";
-    const data=r.data,hoxe=new Date(data.hoxe+"T12:00:00"),byId=Object.fromEntries(D.map(d=>[d.id,d])),list=[];
-    for(const row of data.dias){const base=byId[row.dilema.split("~")[0]];if(!base)continue;/* "id~2" = revancha: o mesmo dilema con votos novos */const d=row.dilema===base.id?base:Object.assign({},base,{id:row.dilema});d.ago=Math.round((hoxe-new Date(row.dia+"T12:00:00"))/864e5);if(row.a)SV[d.id]={a:row.a,b:row.b};list.push(d);}
+    const data=r.data,hoxe=new Date(data.hoxe+"T12:00:00"),list=[];byIdBase=Object.fromEntries(D.map(d=>[d.id,d]));
+    for(const[d,row]of montarCalendario(data.dias,byIdBase)){d.ago=Math.round((hoxe-new Date(row.dia+"T12:00:00"))/864e5);if(row.a)SV[d.id]={a:row.a,b:row.b};list.push(d);}
     if(!list.length){if(!data.estrea)throw"calendario baleiro";PRE=data.estrea;ONLINE=true;}
     else{D.length=0;D.push(...list);LIVE=data.total||0;ONLINE=true;}
   }catch(e){console.info("Modo demo:",e);}

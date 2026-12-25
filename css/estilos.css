@@ -134,3 +134,11 @@ body.worse .arena{background:#4a3592}
 .cd-day.today{box-shadow:0 0 0 3px var(--a)}
 .cal-leg{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin:10px 0 0}
 .cal-leg .sw{width:14px;height:14px;border:2px solid var(--worse);background:#e9ddff;border-radius:4px}
+
+/* v2: semana por seccións e días atrasados */
+.late{margin:10px 0 0;text-align:center} .late .link{padding:8px}
+.cd-day.falta{border-style:dashed}
+.semana{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:2px}
+.semana li{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border-radius:10px;font-size:15px}
+.semana li span::first-letter{text-transform:uppercase}
+.semana li.hoxe{background:var(--gold);color:#1b1730}

@@ -24,6 +24,6 @@ function series(d,upto){
 }
 function totals(d){const s=series(d,null);return[sum(s.vA),sum(s.vB)];}
 function winnerOf(d){const[a,b]=totals(d);return a===b?null:(a>b?"a":"b");}
-function points(){return D.reduce((n,d)=>{const v=st.votes[d.id];return n+(v&&isClosed(d)&&v.p===winnerOf(d)?1:0);},0);}
+function points(){return D.reduce((n,d)=>{const v=st.votes[d.id];return n+(v&&!v.late&&isClosed(d)&&v.p===winnerOf(d)?1:0);},0);}
 let cur=D.findIndex(d=>d.ago===0),stage="vote",pending=null;
 

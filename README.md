@@ -9,6 +9,7 @@ Un dilema ao día. Vota o teu bando, aposta quen gañará e á medianoite os dou
 - `js/config.js`: conexión con Supabase (proxecto `xogos`, táboas con prefixo `dil_`).
 - `js/textos.js`: textos en galego, castelán, catalán, éuscaro e inglés.
 - `js/dilemas.js`: os dilemas (un só reconto por dilema, sexa cal sexa a lingua).
+- `js/calendario.js`: seccións da semana, formatos, nomes dos personaxes e o trono.
 - `js/estado.js`: votos e apostas do xogador.
 - `js/personaxes.js`: debuxo vectorial dos personaxes.
 - `js/loita.js`: motor da loita e escena.
@@ -26,7 +27,15 @@ Se a páxina non consegue conectar con Supabase, funciona en modo demo cos votos
 
 ## Calendario
 
-Está na táboa `dil_dias` de Supabase (un dilema por día). Desde o 30/01/2027 repítense os dilemas como revancha, co id seguido de `~2`, `~3`… (votos novos). Cando debuxes un novo, cambia o `dilema` da primeira data futura que teña `~`.
+Está na táboa `dil_dias` de Supabase: unha fila por día. Cada día da semana ten a súa sección (`js/calendario.js`):
+
+- **Luns, para sempre** · **martes, clásico** · **mércores, que é peor?** · **xoves, decisión vital** · **venres, noite de loita** · **sábado absurdo** · **domingo, o trono**.
+
+O `dilema` pode ser un clásico de `dilemas.js` (`pizza`), un formato con dous personaxes (`piso.duck.cactus`) ou `trono.AAAA-MM-DD`: a app calcula soa quen ten o trono e quen o reta (quen gañou a loita do venres). Con `~2` ao final repítese un dilema con votos novos.
+
+Cando debuxes unha parella nova, engádea a `dilemas.js` e cambia o `dilema` dun martes futuro. Cun personaxe novo, engade tamén o seu nome en `NOMES`.
+
+Os días atrasados pódense votar (non dan puntos), agás o venres e o domingo.
 
 ## Propostas da xente
 
