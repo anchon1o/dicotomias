@@ -153,7 +153,7 @@ function galURL(key,expr){const k=key+"|"+expr;if(GURL[k])return GURL[k];const c
 function renderGallery(){
   $("galT").textContent=GAL[st.lang];$("galClose").textContent=T("close");
   const ex=["normal","hurt","ko","win"];
-  $("galList").innerHTML=D.slice().sort((x,y)=>y.ago-x.ago).map(d=>`<h3>${X(d).t}</h3>`+["a","b"].map(s=>`<p class="galname">${X(d)[s]}</p><div class="galrow">${ex.map(e=>`<img src="${galURL(d[s],e)}" alt="">`).join("")}</div>`).join("")).join("");
+  $("galList").innerHTML=D.filter(d=>!d.id.includes("~")).sort((x,y)=>y.ago-x.ago).map(d=>`<h3>${X(d).t}</h3>`+["a","b"].map(s=>`<p class="galname">${X(d)[s]}</p><div class="galrow">${ex.map(e=>`<img src="${galURL(d[s],e)}" alt="">`).join("")}</div>`).join("")).join("");
 }
 $("galBtn").onclick=()=>{$("sheet").hidden=true;renderGallery();$("gal").hidden=false;};
 $("galClose").onclick=()=>{$("gal").hidden=true;};
@@ -177,7 +177,7 @@ async function boot(){
     const r=await Promise.race([sb.rpc("dil_cargar"),new Promise((_,j)=>setTimeout(()=>j("tempo"),6000))]);
     if(r.error||!r.data)throw r.error||"sen datos";
     const data=r.data,hoxe=new Date(data.hoxe+"T12:00:00"),byId=Object.fromEntries(D.map(d=>[d.id,d])),list=[];
-    for(const row of data.dias){const d=byId[row.dilema];if(!d)continue;d.ago=Math.round((hoxe-new Date(row.dia+"T12:00:00"))/864e5);if(row.a)SV[d.id]={a:row.a,b:row.b};list.push(d);}
+    for(const row of data.dias){const base=byId[row.dilema.split("~")[0]];if(!base)continue;/* "id~2" = revancha: o mesmo dilema con votos novos */const d=row.dilema===base.id?base:Object.assign({},base,{id:row.dilema});d.ago=Math.round((hoxe-new Date(row.dia+"T12:00:00"))/864e5);if(row.a)SV[d.id]={a:row.a,b:row.b};list.push(d);}
     if(!list.length){if(!data.estrea)throw"calendario baleiro";PRE=data.estrea;ONLINE=true;}
     else{D.length=0;D.push(...list);LIVE=data.total||0;ONLINE=true;}
   }catch(e){console.info("Modo demo:",e);}

@@ -24,6 +24,10 @@ Un dilema ao día. Vota o teu bando, aposta quen gañará e á medianoite os dou
 
 Se a páxina non consegue conectar con Supabase, funciona en modo demo cos votos simulados.
 
+## Calendario
+
+Está na táboa `dil_dias` de Supabase (un dilema por día). Desde o 30/01/2027 repítense os dilemas como revancha, co id seguido de `~2`, `~3`… (votos novos). Cando debuxes un novo, cambia o `dilema` da primeira data futura que teña `~`.
+
 ## Propostas da xente
 
 O botón «+» abre un formulario para propoñer dicotomías. Gárdanse en Supabase, na táboa `dil_propostas` (non son públicas). Para velas: Supabase → Table Editor → `dil_propostas`. A columna `estado` serve para marcalas: `pendente`, `aceptada`, `feita` ou `descartada`. Máximo 10 por dispositivo e día.
